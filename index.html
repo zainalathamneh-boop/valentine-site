@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Layan ❤️</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    max-width: 400px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background-color: #ccc;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Layan… wait 👀</h1>
+    <p>
+    I have something very serious to ask you…  
+    Like extremely serious…  
+    Like life changing…
+    </p>
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <button class="yes" onclick="yesClicked()">YES OBVIOUSLY 😌</button>
+    <button class="no" onmouseover="moveButton()">No 🙄</button>
+</div>
+
+<script>
+let musicStarted = false;
+
+function yesClicked() {
+    if (!musicStarted) {
+        const iframe = document.createElement("iframe");
+        iframe.width = 0;
+        iframe.height = 0;
+        iframe.src = "https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g";
+        document.body.appendChild(iframe);
+        musicStarted = true;
+    }
+
+    document.body.innerHTML = `
+    <div style="text-align:center;margin-top:20%;">
+        <h1 style="color:#ff4d6d;">YAYYYYY 🥹❤️</h1>
+        <p style="font-size:22px;">You just made me the happiest person alive.</p>
+        <p style="font-size:18px;">I promise I’m cooler than this website made me look.</p>
+    </div>
+    `;
+}
+
+function moveButton() {
+    const button = document.querySelector(".no");
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
